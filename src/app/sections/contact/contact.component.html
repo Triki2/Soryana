@@ -1,0 +1,83 @@
+<section id="contact" class="section contact" aria-labelledby="contact-title">
+  <div class="container contact__grid">
+    <div class="contact__main">
+      <p class="eyebrow" appReveal>{{ i18n.t().contactEyebrow }}</p>
+      <h2 id="contact-title" class="title" appReveal [revealDelay]="80">{{ i18n.t().contactTitle }} <em>{{ i18n.t().contactTitleEm }}</em></h2>
+
+      <div class="contact__actions" appReveal [revealDelay]="140">
+        @if (telUrl) {
+          <a class="btn" [href]="telUrl">
+            <app-icon name="phone" [size]="18" />
+            {{ i18n.t().call }}
+          </a>
+        }
+        <a class="btn btn--whatsapp" [href]="whatsappUrl()" target="_blank" rel="noopener">
+          <app-icon name="whatsapp" [size]="20" />
+          {{ i18n.t().whatsapp }}
+        </a>
+      </div>
+
+      <dl class="info" appReveal [revealDelay]="200">
+        <div class="info__row">
+          <dt><app-icon name="clock" [size]="20" /> {{ i18n.t().hours }}</dt>
+          <dd>
+            @for (slot of site.hours; track slot.days) {
+              @if (slot.hours) {
+              <span><strong>{{ i18n.tr(slot.days) }}</strong> · {{ i18n.tr(slot.hours) }}</span>
+            }
+            }
+          </dd>
+        </div>
+
+        @if (emailUrl) {
+          <div class="info__row">
+            <dt><app-icon name="mail" [size]="20" /> {{ i18n.t().email }}</dt>
+            <dd><a class="info__link" [href]="emailUrl">{{ site.email }}</a></dd>
+          </div>
+        }
+
+        @if (socials.length) {
+          <div class="info__row">
+            <dt><app-icon name="instagram" [size]="20" /> {{ i18n.t().socials }}</dt>
+            <dd>
+              <ul class="socials" role="list">
+                @for (social of socials; track social.network) {
+                  <li>
+                    <a [href]="social.url" target="_blank" rel="noopener" [attr.aria-label]="social.label">
+                      <app-icon [name]="social.network" [size]="20" />
+                    </a>
+                  </li>
+                }
+              </ul>
+            </dd>
+          </div>
+        }
+      </dl>
+    </div>
+
+    <div class="locations" appReveal [revealDelay]="120">
+      <ul class="locations__list" role="list">
+        @for (loc of locations; track loc.name) {
+          <li class="loc">
+            <span class="loc__pin" aria-hidden="true"><app-icon name="pin" [size]="22" [stroke]="1.5" /></span>
+            <div class="loc__body">
+              <h3 class="loc__name latin" lang="en">Sorya<span>na</span></h3>
+              <p class="loc__city"><bdi dir="ltr" lang="fr">{{ loc.name }}, {{ loc.city }}</bdi></p>
+              <a class="loc__phone" dir="ltr" [href]="loc.telUrl">{{ loc.phoneDisplay }}</a>
+            </div>
+            <div class="loc__actions">
+              <a class="btn" [href]="loc.telUrl" [attr.aria-label]="i18n.t().callAria + i18n.t().siteName">
+                <app-icon name="phone" [size]="18" />
+                {{ i18n.t().call }}
+              </a>
+              <a class="btn btn--ghost-light" [href]="loc.mapsUrl" target="_blank" rel="noopener">
+                <app-icon name="route" [size]="18" />
+                {{ i18n.t().directions }}
+              </a>
+            </div>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>

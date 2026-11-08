@@ -1,0 +1,72 @@
+<section id="accueil" class="hero" aria-labelledby="hero-title">
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <img class="hero__logo" [src]="logo.src" [alt]="i18n.tr(logo.alt)" width="192" height="192" />
+
+      <h1 id="hero-title" class="hero__title">
+        @if (i18n.isRtl()) {
+          <span class="hero__name hero__name--ar">سوريانا</span>
+          <span class="hero__latin latin" lang="en">Sorya<span>na</span> · مطعم سوري</span>
+        } @else {
+          <span class="hero__name latin">Sorya<span>na</span></span>
+          <span class="hero__arabic arabic" lang="ar">مطعم سوريانا</span>
+        }
+      </h1>
+
+      <p class="hero__lead">{{ i18n.tr(tagline) }}</p>
+
+      <div class="hero__actions">
+        <a class="btn" href="#menu">
+          {{ i18n.t().seeMenu }}
+          <app-icon name="arrow" [size]="18" class="move" />
+        </a>
+        @if (telUrl) {
+          <a class="btn btn--ghost-light" [href]="telUrl">
+            <app-icon name="phone" [size]="18" />
+            {{ i18n.t().book }}
+          </a>
+        }
+      </div>
+    </div>
+
+    <figure class="hero__media" aria-roledescription="carousel">
+      @for (slide of slides; track slide.src; let i = $index) {
+        <div class="hero__slide" [class.is-active]="i === current()" [attr.aria-hidden]="i !== current()">
+          @if (i <= loadedUpTo()) {
+            <img
+              [src]="slide.src"
+              [alt]="i18n.tr(slide.alt)"
+              [attr.fetchpriority]="i === 0 ? 'high' : null"
+              decoding="async"
+              [style.object-position]="slide.focus ?? null"
+            />
+          }
+        </div>
+      }
+
+      <div class="hero__dots" role="group" [attr.aria-label]="i18n.t().heroSlides">
+        @for (slide of slides; track slide.src; let i = $index) {
+          <button
+            type="button"
+            class="hero__dot"
+            [class.is-active]="i === current()"
+            [attr.aria-label]="i18n.t().heroSlide + (i + 1)"
+            [attr.aria-current]="i === current() ? 'true' : null"
+            (click)="go(i)"
+          ></button>
+        }
+      </div>
+    </figure>
+  </div>
+</section>
+
+<div class="ribbon" aria-hidden="true">
+  <ul class="ribbon__track" role="list">
+    @for (dish of ribbon; track $index) {
+      <li>
+        <span>{{ i18n.tr(dish) }}</span>
+        <i class="ribbon__dot"></i>
+      </li>
+    }
+  </ul>
+</div>

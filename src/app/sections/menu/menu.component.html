@@ -1,0 +1,83 @@
+<section id="menu" class="section menu" aria-labelledby="menu-title">
+  <div class="container">
+    <header class="menu__head">
+      <p class="eyebrow" appReveal>{{ i18n.t().menuEyebrow }}</p>
+      <h2 id="menu-title" class="title" appReveal [revealDelay]="80">{{ i18n.t().menuTitle }}</h2>
+      @if (i18n.isRtl()) {
+        <p class="menu__latin latin" lang="en" appReveal [revealDelay]="120">Menu</p>
+      } @else {
+        <p class="menu__arabic arabic" lang="ar" appReveal [revealDelay]="120">قائمة الطعام</p>
+      }
+    </header>
+
+    <div class="tabs" appReveal [revealDelay]="160">
+      <div class="tabs__list" role="tablist" [attr.aria-label]="i18n.t().menuTabs">
+        @for (cat of categories; track cat.id; let i = $index) {
+          <button
+            #tab
+            type="button"
+            role="tab"
+            class="tab"
+            [id]="'tab-' + cat.id"
+            [attr.aria-selected]="activeId() === cat.id"
+            aria-controls="menu-panel"
+            [attr.tabindex]="activeId() === cat.id ? 0 : -1"
+            (click)="select(cat.id)"
+            (keydown)="onTabKeydown($event, i)"
+          >
+            {{ i18n.tr(cat.label) }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div
+      id="menu-panel"
+      class="panel"
+      role="tabpanel"
+      [attr.aria-labelledby]="'tab-' + activeId()"
+      tabindex="0"
+    >
+      @for (cat of [active()]; track cat.id) {
+        <figure class="cover">
+          <app-smart-image [image]="cat.cover" sizes="(min-width: 960px) 32vw, 92vw" />
+          <figcaption class="cover__caption">
+            <span class="cover__title">{{ i18n.tr(cat.label) }}</span>
+            @if (cat.note) {
+              <span class="cover__note">{{ i18n.tr(cat.note) }}</span>
+            }
+          </figcaption>
+        </figure>
+
+        <ul class="items" role="list">
+          @for (item of items(); track item.image.src; let i = $index) {
+            <li class="item" [style.--i]="i">
+              <div class="item__thumb">
+                <app-smart-image [image]="item.image" sizes="100px" [decorative]="true" />
+              </div>
+              <div class="item__body">
+                <div class="item__line">
+                  <h3 class="item__name">{{ i18n.tr(item.name) }}</h3>
+                  @if (!isSized(item.price)) {
+                    <span class="item__leader" aria-hidden="true"></span>
+                    <span class="item__price">{{ i18n.price(item.price) }} {{ i18n.t().currency }}</span>
+                  }
+                </div>
+                <p class="item__desc">{{ i18n.tr(item.description) }}</p>
+                @if (isSized(item.price)) {
+                  <span class="item__sizes">
+                    @for (p of item.price; track $index) {
+                      <span class="size"><b>{{ i18n.t().sizes[$index] }}</b> {{ i18n.price(p) }} {{ i18n.t().currency }}</span>
+                    }
+                  </span>
+                }
+              </div>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+
+    <p class="menu__foot">{{ i18n.t().menuFoot }} ({{ i18n.t().currency }}).</p>
+  </div>
+</section>

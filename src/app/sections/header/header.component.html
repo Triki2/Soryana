@@ -1,0 +1,72 @@
+<header class="bar" (keydown)="open() && trapFocus($event)">
+  <div class="container bar__inner">
+    <a class="brand" href="#accueil" [attr.aria-label]="i18n.t().homeAria" (click)="close()">
+      <app-logo tone="light" [compact]="scrolled()" />
+    </a>
+
+    <nav class="nav" [attr.aria-label]="i18n.t().navMain">
+      <ul role="list">
+        @for (link of links; track link.target) {
+          <li>
+            <a
+              [href]="'#' + link.target"
+              [class.is-active]="active() === link.target"
+              [attr.aria-current]="active() === link.target ? 'location' : null"
+              >{{ i18n.tr(link.label) }}</a
+            >
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <app-lang-switch />
+
+    <a class="btn bar__cta" href="#menu">
+      {{ i18n.t().seeMenu }}
+      <app-icon name="arrow" [size]="16" class="move" />
+    </a>
+
+    <button
+      #toggleBtn
+      type="button"
+      class="toggle"
+      [attr.aria-expanded]="open()"
+      aria-controls="menu-mobile"
+      [attr.aria-label]="open() ? i18n.t().menuClose : i18n.t().menuOpen"
+      (click)="toggle()"
+    >
+      <app-icon [name]="open() ? 'close' : 'menu'" [size]="24" />
+    </button>
+  </div>
+
+  <div
+    #panel
+    id="menu-mobile"
+    class="panel"
+    [class.is-open]="open()"
+    [attr.aria-hidden]="!open()"
+    [attr.inert]="open() ? null : ''"
+  >
+    <svg class="panel__star" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+      <rect x="9" y="9" width="22" height="22" />
+      <rect x="9" y="9" width="22" height="22" transform="rotate(45 20 20)" />
+    </svg>
+    <nav class="panel__nav" [attr.aria-label]="i18n.t().navMobile">
+      <ul role="list">
+        @for (link of links; track link.target; let i = $index) {
+          <li [style.--i]="i">
+            <a [href]="'#' + link.target" (click)="close()">
+              <span class="panel__num">0{{ i + 1 }}</span>
+              {{ i18n.tr(link.label) }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+    <div class="panel__footer">
+      <p class="panel__welcome arabic" lang="ar">أهلاً وسهلاً</p>
+      <a class="btn" href="#menu" (click)="close()">{{ i18n.t().discoverMenu }}</a>
+      <a class="btn btn--ghost-light" href="#contact" (click)="close()">{{ i18n.t().contactUs }}</a>
+    </div>
+  </div>
+</header>

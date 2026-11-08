@@ -1,0 +1,226 @@
+:host {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  color: var(--cream-50);
+}
+
+.bar {
+  position: relative;
+}
+
+.bar__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 2rem);
+  height: 100px;
+  transition: height 0.4s var(--ease);
+}
+
+.bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(29, 20, 16, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line-dark);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+
+:host(.is-scrolled) .bar::before,
+:host(.is-open) .bar::before {
+  opacity: 1;
+}
+:host(.is-scrolled) .bar__inner {
+  height: var(--header-h);
+}
+
+.brand {
+  margin-inline-end: auto;
+  border-radius: 4px;
+}
+
+/* ---------- Navigation desktop ---------- */
+
+.nav ul {
+  display: flex;
+  gap: 2.2rem;
+}
+
+.nav a {
+  position: relative;
+  display: inline-block;
+  padding-block: 0.5rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(250, 245, 236, 0.8);
+  transition: color 0.3s var(--ease);
+
+  /* Losange discret sous le lien actif ou survolé */
+  &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -0.15rem;
+    width: 5px;
+    height: 5px;
+    background: var(--saffron-400);
+    transform: translateX(-50%) rotate(45deg) scale(0);
+    transition: transform 0.4s var(--ease);
+  }
+
+  &:hover,
+  &.is-active {
+    color: var(--cream-50);
+  }
+  &:hover::after,
+  &.is-active::after {
+    transform: translateX(-50%) rotate(45deg) scale(1);
+  }
+}
+
+.bar__cta {
+  min-height: 2.75rem;
+  padding: 0.6rem 1.25rem;
+  font-size: 0.72rem;
+}
+
+/* ---------- Bouton mobile ---------- */
+
+.toggle {
+  display: none;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border: 1px solid rgba(250, 245, 236, 0.3);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  transition:
+    background-color 0.3s var(--ease),
+    border-color 0.3s var(--ease);
+
+  &:hover {
+    background: rgba(250, 245, 236, 0.08);
+    border-color: rgba(250, 245, 236, 0.55);
+  }
+}
+
+/* ---------- Panneau mobile ---------- */
+
+.panel {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--header-h) + 2rem) var(--gutter) max(2rem, env(safe-area-inset-bottom));
+  background: var(--brown-950);
+  overflow-y: auto;
+  overflow-x: hidden;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.4s var(--ease),
+    visibility 0s linear 0.4s;
+
+  &.is-open {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.4s var(--ease);
+  }
+}
+
+.panel__star {
+  position: absolute;
+  right: -30vw;
+  bottom: -12vh;
+  width: 90vw;
+  height: 90vw;
+  pointer-events: none;
+
+  rect {
+    fill: none;
+    stroke: rgba(239, 91, 91, 0.16);
+    stroke-width: 0.25;
+  }
+}
+
+.panel__nav li {
+  border-bottom: 1px solid var(--line-dark);
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.5s var(--ease),
+    transform 0.5s var(--ease);
+  transition-delay: calc(var(--i) * 60ms + 80ms);
+}
+.panel.is-open .panel__nav li {
+  opacity: 1;
+  transform: none;
+}
+
+.panel__nav a {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 0.95rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 8vw, 2.6rem);
+  line-height: 1.1;
+}
+
+.panel__num {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--saffron-400);
+}
+
+.panel__footer {
+  position: relative;
+  display: grid;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 2.5rem;
+}
+
+.panel__welcome {
+  margin-bottom: 0.5rem;
+  font-size: 1.6rem;
+  color: var(--saffron-400);
+  text-align: right;
+}
+
+/* Entre 960 et 1200 px : la navigation (6 liens) + le sélecteur de langue prennent la place du bouton */
+@media (max-width: 1199.98px) {
+  .bar__cta {
+    display: none;
+  }
+}
+
+@media (max-width: 959.98px) {
+  .nav,
+  .bar__cta {
+    display: none;
+  }
+  .toggle {
+    display: grid;
+  }
+  .bar__inner {
+    height: var(--header-h);
+  }
+}
+
+@media (min-width: 960px) {
+  .panel {
+    display: none;
+  }
+}

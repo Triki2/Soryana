@@ -1,0 +1,73 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="#accueil" class="footer__logo" [attr.aria-label]="i18n.t().homeAria">
+          <app-logo tone="light" />
+        </a>
+        <p class="footer__tagline">
+          {{ i18n.tr(site.tagline) }}
+          <span class="arabic" lang="ar">{{ i18n.t().footEnjoy }}</span>
+        </p>
+      </div>
+
+      <nav class="footer__col" [attr.aria-label]="i18n.t().footNavAria">
+        <h2 class="footer__heading">{{ i18n.t().footNav }}</h2>
+        <ul role="list">
+          @for (link of links; track link.target) {
+            <li><a [href]="'#' + link.target">{{ i18n.tr(link.label) }}</a></li>
+          }
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <h2 class="footer__heading">{{ i18n.t().footFind }}</h2>
+        <ul role="list">
+          @for (loc of locations; track loc.name) {
+            <li class="footer__loc">
+              <span><bdi dir="ltr" lang="fr">{{ loc.name }}, {{ loc.city }}</bdi></span>
+              <a dir="ltr" [href]="loc.telUrl">{{ loc.phoneDisplay }}</a>
+            </li>
+          }
+          @for (slot of site.hours; track slot.days) {
+            @if (slot.hours) {
+              <li>{{ i18n.tr(slot.days) }} · {{ i18n.tr(slot.hours) }}</li>
+            }
+          }
+          <li>
+            <a [href]="whatsappUrl()" target="_blank" rel="noopener" class="footer__wa">
+              <app-icon name="whatsapp" [size]="16" /> {{ i18n.t().whatsapp }}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h2 class="footer__heading">{{ i18n.t().footFollow }}</h2>
+        @if (socials.length) {
+          <ul class="footer__socials" role="list">
+            @for (social of socials; track social.network) {
+              <li>
+                <a [href]="social.url" target="_blank" rel="noopener" [attr.aria-label]="social.label">
+                  <app-icon [name]="social.network" [size]="20" />
+                </a>
+              </li>
+            }
+          </ul>
+        } @else {
+          <a [href]="whatsappUrl()" target="_blank" rel="noopener" class="footer__wa">
+            <app-icon name="whatsapp" [size]="16" /> {{ i18n.t().footWrite }}
+          </a>
+        }
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>© {{ year }} {{ i18n.t().siteName }} — {{ i18n.tr(site.descriptor) }}. {{ i18n.t().rights }}</p>
+      <p class="footer__credit">
+        {{ i18n.t().credit }}
+        <a [href]="site.credit.url" target="_blank" rel="noopener" class="latin" lang="en">{{ site.credit.name }}</a>
+      </p>
+    </div>
+  </div>
+</footer>

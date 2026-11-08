@@ -1,0 +1,249 @@
+:host {
+  display: block;
+}
+
+.contact {
+  background: var(--cream-100);
+}
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  gap: clamp(3rem, 6vw, 6rem);
+  align-items: stretch;
+}
+
+.contact__main {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 1.5rem;
+}
+
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+.contact__config {
+  color: var(--ink-soft);
+}
+
+/* ---------- Informations ---------- */
+
+.info {
+  width: 100%;
+  margin-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.info__row {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 1.15rem;
+  border-bottom: 1px solid var(--line);
+
+  dt {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    align-self: start;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink);
+
+    app-icon {
+      color: var(--terracotta-600);
+    }
+  }
+
+  dd {
+    display: grid;
+    gap: 0.2rem;
+    color: var(--ink-soft);
+  }
+}
+
+.info__link {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+  transition:
+    color 0.3s var(--ease),
+    border-color 0.3s var(--ease);
+
+  &:hover {
+    color: var(--terracotta-600);
+    border-color: currentColor;
+  }
+}
+
+.hours {
+  width: 100%;
+  max-width: 22rem;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: 0.15rem 0;
+    font-size: 0.96rem;
+    text-align: left;
+  }
+  th {
+    font-weight: 500;
+    color: var(--ink);
+    padding-right: 1rem;
+  }
+  td {
+    text-align: right;
+  }
+}
+
+.socials {
+  display: flex;
+  gap: 0.6rem;
+
+  a {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--ink);
+    transition:
+      background-color 0.3s var(--ease),
+      color 0.3s var(--ease);
+
+    &:hover {
+      background: var(--brown-900);
+      color: var(--cream-50);
+    }
+  }
+}
+
+/* ---------- Adresses ---------- */
+
+.locations {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 1.4rem;
+  padding: clamp(2rem, 4vw, 3.2rem);
+  border-radius: var(--radius-lg, 28px);
+  background:
+    radial-gradient(circle at 85% 0%, rgba(200, 22, 30, 0.3), transparent 55%),
+    var(--brown-900);
+  color: var(--cream-50);
+  box-shadow: var(--shadow-soft);
+}
+
+
+.info__row dd strong {
+  color: var(--ink);
+}
+
+.locations__label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--saffron-400);
+}
+
+.locations__list {
+  display: grid;
+  gap: 1rem;
+}
+
+.loc {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem 1.1rem;
+  padding: 1.4rem;
+  border: 1px solid rgba(250, 245, 236, 0.14);
+  border-radius: 20px;
+  background: rgba(250, 245, 236, 0.04);
+}
+
+.loc__pin {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--terracotta-600);
+  color: var(--cream-50);
+}
+
+.loc__name {
+  font-family: var(--font-brand);
+  font-size: 1.7rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  span {
+    color: var(--red-400);
+  }
+}
+
+.loc__city {
+  margin-top: 0.2rem;
+  font-size: 0.92rem;
+  color: var(--on-dark-soft);
+}
+
+.loc__phone {
+  display: inline-block;
+  margin-top: 0.55rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--cream-50);
+  white-space: nowrap;
+
+  &:hover {
+    color: var(--saffron-400);
+  }
+}
+
+.loc__actions {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+
+  .btn {
+    justify-content: center;
+  }
+}
+/* ---------- Responsive ---------- */
+
+@media (max-width: 959.98px) {
+  .contact__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .info__row {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+  .contact__actions .btn {
+    width: 100%;
+  }
+  .loc {
+    padding: 1.15rem;
+  }
+  .loc__actions {
+    grid-template-columns: 1fr;
+  }
+}

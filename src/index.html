@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Soryana — Restaurant syrien à Tunis</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Soryana, restaurant syrien à Tunis : chawarma, kabab, grillades, fatayer et konafa. Découvrez le menu et passez commande.">
+  <meta name="theme-color" content="#110d0c">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- Retirer la ligne "robots" ci-dessus lors de la mise en ligne officielle (la démo ne doit pas être indexée). -->
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Soryana">
+  <meta property="og:title" content="Soryana — Restaurant syrien à Tunis">
+  <meta property="og:description" content="Cuisine syrienne authentique au cœur de Tunis.">
+  <meta property="og:image" content="images/hero-soryana-grill.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/webp" href="images/logo-soryana.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400..700&family=Jost:wght@400..600&family=Reem+Kufi:wght@500&family=El+Messiri:wght@400..700&family=Tajawal:wght@400;500;700&display=swap">
+  <link rel="preload" as="image" href="images/hero-lustres.jpg" fetchpriority="high">
+  <script>
+    // Applique la langue avant l'affichage (évite un « flash » en français puis en arabe).
+    // Même logique que I18n.initialLang() : ?lang= → choix mémorisé → navigateur → français.
+    (function () {
+      var ok = { fr: 1, ar: 1, en: 1 }, l = null;
+      try {
+        l = new URLSearchParams(location.search).get('lang');
+        if (!ok[l]) l = localStorage.getItem('soryana-lang');
+      } catch (e) {}
+      if (!ok[l]) l = (navigator.language || 'fr').slice(0, 2);
+      if (!ok[l]) l = 'fr';
+      document.documentElement.lang = l;
+      document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+    })();
+  </script>
+</head>
+<body>
+  <app-root></app-root>
+  <noscript>
+    <p style="padding:2rem;font-family:sans-serif">Soryana — Restaurant syrien à Tunis. Activez JavaScript pour découvrir le site.</p>
+  </noscript>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<section id="galerie" class="section section--dark gallery" aria-labelledby="gallery-title">
+  <div class="container">
+    <header class="gallery__head">
+      <div>
+        <p class="eyebrow" appReveal>{{ i18n.t().galEyebrow }}</p>
+        <h2 id="gallery-title" class="title" appReveal [revealDelay]="80">{{ i18n.t().galTitle }} <em>{{ i18n.t().galTitleEm }}</em></h2>
+      </div>
+    </header>
+
+    <ul class="grid" role="list">
+      @for (image of images; track image.src; let i = $index) {
+        <li class="tile" [class]="'tile tile--' + image.shape" appReveal [revealDelay]="(i % 4) * 70">
+          <button
+            type="button"
+            class="tile__btn"
+            [attr.aria-label]="i18n.t().galZoom + i18n.tr(image.alt)"
+            (click)="open(i)"
+          >
+            <app-smart-image
+              [image]="image"
+              [decorative]="true"
+              sizes="(min-width: 960px) 25vw, 50vw"
+            />
+            <span class="tile__zoom" aria-hidden="true"><app-icon name="expand" [size]="18" /></span>
+          </button>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <dialog
+    #dialog
+    class="lightbox"
+    [attr.aria-label]="i18n.t().galViewer"
+    (keydown)="onKeydown($event)"
+    (click)="onDialogClick($event)"
+  >
+    <div class="lightbox__inner">
+      <div class="lightbox__top">
+        <p class="lightbox__count" aria-live="polite">
+          {{ index() + 1 }} / {{ images.length }}
+        </p>
+        <button type="button" class="lightbox__btn" [attr.aria-label]="i18n.t().galClose" (click)="close()">
+          <app-icon name="close" [size]="22" />
+        </button>
+      </div>
+
+      <figure class="lightbox__figure">
+        @if (!failed()) {
+          <img
+            [src]="current().src"
+            [alt]="i18n.tr(current().alt)"
+            decoding="async"
+            (error)="failed.set(true)"
+          />
+        } @else {
+          <div class="lightbox__fallback">
+            <app-icon name="image" [size]="30" />
+            <span>{{ i18n.t().galUnavailable }}</span>
+          </div>
+        }
+        <figcaption>{{ i18n.tr(current().alt) }}</figcaption>
+      </figure>
+
+      <button
+        type="button"
+        class="lightbox__btn lightbox__nav lightbox__nav--prev"
+        [attr.aria-label]="i18n.t().galPrev"
+        (click)="step(-1)"
+      >
+        <app-icon name="chevron-left" [size]="24" />
+      </button>
+      <button
+        type="button"
+        class="lightbox__btn lightbox__nav lightbox__nav--next"
+        [attr.aria-label]="i18n.t().galNext"
+        (click)="step(1)"
+      >
+        <app-icon name="chevron-right" [size]="24" />
+      </button>
+    </div>
+  </dialog>
+</section>

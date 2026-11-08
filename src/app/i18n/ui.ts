@@ -1,0 +1,242 @@
+import { Lang } from './lang';
+
+/**
+ * Textes de l'interface dans les 3 langues.
+ * Le français sert de référence : chaque clé doit exister en `ar` et en `en`.
+ */
+const fr = {
+  metaTitle: 'Soryana — Restaurant syrien à Tunis',
+  metaDescription:
+    'Soryana, restaurant syrien à Tunis : chawarma, kabab, grillades, fatayer et konafa. Découvrez le menu et passez commande.',
+  skip: 'Aller au contenu',
+  siteName: 'Soryana',
+  homeAria: 'Soryana — retour à l’accueil',
+  language: 'Langue',
+
+  navMain: 'Navigation principale',
+  navMobile: 'Navigation mobile',
+  menuOpen: 'Ouvrir le menu',
+  menuClose: 'Fermer le menu',
+  seeMenu: 'Voir le menu',
+  discoverMenu: 'Découvrir notre menu',
+  contactUs: 'Nous contacter',
+  book: 'Commander',
+  heroSlides: 'Photos de Soryana',
+  heroSlide: 'Afficher la photo ',
+
+  selEyebrow: 'Notre sélection',
+  selTitle: 'Nos spécialités',
+
+  menuEyebrow: 'La carte',
+  menuTitle: 'Notre menu',
+  menuTabs: 'Catégories du menu',
+  menuFoot: 'Prix en dinars tunisiens',
+  sizes: ['S', 'M', 'L'],
+  currency: 'DT',
+
+  galEyebrow: 'Galerie',
+  galTitle: 'Soryana',
+  galTitleEm: 'en images',
+  galZoom: 'Agrandir la photo : ',
+  galViewer: 'Visionneuse de photos',
+  galClose: 'Fermer la visionneuse',
+  galUnavailable: 'Image indisponible',
+  galPrev: 'Photo précédente',
+  galNext: 'Photo suivante',
+
+  contactEyebrow: 'Contact',
+  contactTitle: 'Passez',
+  contactTitleEm: 'votre commande.',
+  call: 'Appeler',
+  callAria: 'Appeler ',
+  whatsapp: 'WhatsApp',
+  hours: 'Horaires',
+  email: 'E-mail',
+  socials: 'Réseaux',
+  directions: 'Itinéraire',
+
+  footNavAria: 'Navigation du pied de page',
+  footNav: 'Navigation',
+  footFind: 'Nous trouver',
+  footFollow: 'Suivez-nous',
+  footWrite: 'Écrivez-nous',
+  footEnjoy: 'صحتين',
+  rights: 'Tous droits réservés.',
+  credit: 'Réalisé par',
+
+  quickActions: 'Actions rapides',
+  ctaMenu: 'Menu',
+  ctaContact: 'Contact',
+  ctaWhatsapp: 'Écrire sur WhatsApp',
+
+  imageSoon: 'Image à venir',
+
+  revEyebrow: 'Avis',
+  revTitle: 'Votre avis',
+  revTitleEm: 'compte pour nous.',
+  revGoogleTitle: 'Votre avis sur Google',
+  revGoogleText: 'Vous avez aimé votre repas ? Quelques secondes suffisent pour nous laisser un avis. Merci !',
+  revGoogleBtn: 'Donner un avis',
+  revDirTitle: 'Direction du restaurant Soryana',
+  revDirText: 'Vos remarques sont les bienvenues : envoyez-les sur WhatsApp.',
+  revDirBtn: 'Envoyer une remarque',
+};
+
+export type Ui = typeof fr;
+
+const ar: Ui = {
+  metaTitle: 'سوريانا — مطعم سوري في تونس',
+  metaDescription: 'مطعم سوريانا، مطبخ سوري أصيل في قلب تونس: شاورما، كباب، مشاوي، فطائر وكنافة. اكتشف القائمة واطلب الآن.',
+  skip: 'انتقل إلى المحتوى',
+  siteName: 'سوريانا',
+  homeAria: 'سوريانا — العودة إلى الرئيسية',
+  language: 'اللغة',
+
+  navMain: 'القائمة الرئيسية',
+  navMobile: 'تصفح الموقع',
+  menuOpen: 'فتح القائمة',
+  menuClose: 'إغلاق القائمة',
+  seeMenu: 'شاهد القائمة',
+  discoverMenu: 'اكتشف قائمتنا',
+  contactUs: 'اتصل بنا',
+  book: 'اطلب الآن',
+  heroSlides: 'صور سوريانا',
+  heroSlide: 'عرض الصورة ',
+
+  selEyebrow: 'اختيارنا',
+  selTitle: 'أطباقنا المميزة',
+
+  menuEyebrow: 'القائمة',
+  menuTitle: 'قائمة الطعام',
+  menuTabs: 'أصناف القائمة',
+  menuFoot: 'الأسعار بالدينار التونسي',
+  sizes: ['صغير', 'وسط', 'كبير'],
+  currency: 'د.ت',
+
+  galEyebrow: 'معرض الصور',
+  galTitle: 'سوريانا',
+  galTitleEm: 'بالصور',
+  galZoom: 'تكبير الصورة: ',
+  galViewer: 'عارض الصور',
+  galClose: 'إغلاق',
+  galUnavailable: 'الصورة غير متوفرة',
+  galPrev: 'الصورة السابقة',
+  galNext: 'الصورة التالية',
+
+  contactEyebrow: 'اتصل بنا',
+  contactTitle: 'اطلب',
+  contactTitleEm: 'طلبيتك الآن.',
+  call: 'اتصل',
+  callAria: 'اتصل بـ',
+  whatsapp: 'واتساب',
+  hours: 'أوقات العمل',
+  email: 'البريد الإلكتروني',
+  socials: 'تابعونا',
+  directions: 'الاتجاهات',
+
+  footNavAria: 'روابط الموقع',
+  footNav: 'روابط',
+  footFind: 'عنواننا',
+  footFollow: 'تابعونا',
+  footWrite: 'راسلونا',
+  footEnjoy: 'صحتين وعافية',
+  rights: 'جميع الحقوق محفوظة.',
+  credit: 'تصميم',
+
+  quickActions: 'إجراءات سريعة',
+  ctaMenu: 'القائمة',
+  ctaContact: 'اتصل بنا',
+  ctaWhatsapp: 'راسلنا على واتساب',
+
+  imageSoon: 'صورة قريباً',
+
+  revEyebrow: 'آراؤكم',
+  revTitle: 'رأيكم',
+  revTitleEm: 'يهمّنا.',
+  revGoogleTitle: 'قيّمونا على Google',
+  revGoogleText: 'أعجبتكم وجبتكم؟ شاركونا رأيكم في ثوانٍ. شكراً لكم!',
+  revGoogleBtn: 'أضف تقييمك',
+  revDirTitle: 'إدارة مطعم سوريانا',
+  revDirText: 'ملاحظاتكم تهمّنا، راسلونا عبر واتساب.',
+  revDirBtn: 'أرسل ملاحظتك',
+};
+
+const en: Ui = {
+  metaTitle: 'Soryana — Syrian restaurant in Tunis',
+  metaDescription:
+    'Soryana, Syrian restaurant in Tunis: shawarma, kebab, grills, fatayer and kunafa. Discover the menu and place your order.',
+  skip: 'Skip to content',
+  siteName: 'Soryana',
+  homeAria: 'Soryana — back to home',
+  language: 'Language',
+
+  navMain: 'Main navigation',
+  navMobile: 'Mobile navigation',
+  menuOpen: 'Open menu',
+  menuClose: 'Close menu',
+  seeMenu: 'See the menu',
+  discoverMenu: 'Discover our menu',
+  contactUs: 'Contact us',
+  book: 'Order now',
+  heroSlides: 'Soryana photos',
+  heroSlide: 'Show photo ',
+
+  selEyebrow: 'Our selection',
+  selTitle: 'Our specialities',
+
+  menuEyebrow: 'The menu',
+  menuTitle: 'Our menu',
+  menuTabs: 'Menu categories',
+  menuFoot: 'Prices in Tunisian dinars',
+  sizes: ['S', 'M', 'L'],
+  currency: 'DT',
+
+  galEyebrow: 'Gallery',
+  galTitle: 'Soryana',
+  galTitleEm: 'in pictures',
+  galZoom: 'Enlarge photo: ',
+  galViewer: 'Photo viewer',
+  galClose: 'Close viewer',
+  galUnavailable: 'Image unavailable',
+  galPrev: 'Previous photo',
+  galNext: 'Next photo',
+
+  contactEyebrow: 'Contact',
+  contactTitle: 'Place',
+  contactTitleEm: 'your order.',
+  call: 'Call',
+  callAria: 'Call ',
+  whatsapp: 'WhatsApp',
+  hours: 'Opening hours',
+  email: 'Email',
+  socials: 'Follow us',
+  directions: 'Directions',
+
+  footNavAria: 'Footer navigation',
+  footNav: 'Navigation',
+  footFind: 'Find us',
+  footFollow: 'Follow us',
+  footWrite: 'Message us',
+  footEnjoy: 'صحتين',
+  rights: 'All rights reserved.',
+  credit: 'Designed by',
+
+  quickActions: 'Quick actions',
+  ctaMenu: 'Menu',
+  ctaContact: 'Contact',
+  ctaWhatsapp: 'Message us on WhatsApp',
+
+  imageSoon: 'Image coming soon',
+
+  revEyebrow: 'Reviews',
+  revTitle: 'Your opinion',
+  revTitleEm: 'matters to us.',
+  revGoogleTitle: 'Rate us on Google',
+  revGoogleText: 'Enjoyed your meal? It only takes a few seconds to leave us a review. Thank you!',
+  revGoogleBtn: 'Leave a review',
+  revDirTitle: 'Soryana restaurant management',
+  revDirText: 'Your comments are welcome: send them to us on WhatsApp.',
+  revDirBtn: 'Send feedback',
+};
+
+export const UI: Record<Lang, Ui> = { fr, ar, en };
