@@ -5,6 +5,7 @@ import {
   computed,
   effect,
   inject,
+  signal,
   viewChildren,
 } from '@angular/core';
 import { MENU_CATEGORIES, MENU_ITEMS } from '../../data/menu.data';
@@ -32,6 +33,24 @@ export class MenuComponent {
   protected readonly items = computed(() =>
     MENU_ITEMS.filter((item) => item.category === this.activeId()),
   );
+
+  /** Descriptions longues : repliées par défaut, avec « Lire la suite ». */
+  protected readonly longDesc = 110;
+  protected readonly expanded = signal<ReadonlySet<string>>(new Set());
+  protected isLong(text: string): boolean {
+    return text.length > this.longDesc;
+  }
+  protected short(text: string): string {
+    const cut = text.slice(0, this.longDesc);
+    return cut.slice(0, Math.max(cut.lastIndexOf(' '), 60)).replace(/[\s,;:.(]+$/, '') + '…';
+  }
+  protected toggle(key: string): void {
+    this.expanded.update((set) => {
+      const next = new Set(set);
+      next.has(key) ? next.delete(key) : next.add(key);
+      return next;
+    });
+  }
 
   private readonly tabs = viewChildren<ElementRef<HTMLButtonElement>>('tab');
 

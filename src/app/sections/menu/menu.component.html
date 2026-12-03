@@ -63,7 +63,18 @@
                     <span class="item__price">{{ i18n.price(item.price) }} {{ i18n.t().currency }}</span>
                   }
                 </div>
-                <p class="item__desc">{{ i18n.tr(item.description) }}</p>
+                @let desc = i18n.tr(item.description);
+                @if (isLong(desc)) {
+                  @let open = expanded().has(item.image.src);
+                  <p class="item__desc">
+                    {{ open ? desc : short(desc) }}
+                    <button type="button" class="item__more" [attr.aria-expanded]="open" (click)="toggle(item.image.src)">
+                      {{ open ? i18n.t().readLess : i18n.t().readMore }}
+                    </button>
+                  </p>
+                } @else {
+                  <p class="item__desc">{{ desc }}</p>
+                }
                 @if (isSized(item.price)) {
                   <span class="item__sizes">
                     @for (p of item.price; track $index) {

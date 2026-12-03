@@ -28,6 +28,8 @@ const fr = {
   selTitle: 'Nos spécialités',
 
   menuEyebrow: 'La carte',
+  readMore: 'Lire la suite',
+  readLess: 'Réduire',
   menuTitle: 'Notre menu',
   menuTabs: 'Catégories du menu',
   menuFoot: 'Prix en dinars tunisiens',
@@ -107,6 +109,8 @@ const ar: Ui = {
   selTitle: 'أطباقنا المميزة',
 
   menuEyebrow: 'القائمة',
+  readMore: 'اقرأ المزيد',
+  readLess: 'إخفاء',
   menuTitle: 'قائمة الطعام',
   menuTabs: 'أصناف القائمة',
   menuFoot: 'الأسعار بالدينار التونسي',
@@ -185,6 +189,8 @@ const en: Ui = {
   selTitle: 'Our specialities',
 
   menuEyebrow: 'The menu',
+  readMore: 'Read more',
+  readLess: 'Show less',
   menuTitle: 'Our menu',
   menuTabs: 'Menu categories',
   menuFoot: 'Prices in Tunisian dinars',

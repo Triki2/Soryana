@@ -5,7 +5,6 @@ import { SiteImage } from '../models/content.models';
  * ------------------------------------------------------------
  * Photos RÉELLES de Soryana (séance photo professionnelle) : photo d'accueil (`hero-soryana-grill.jpg`),
  * grandes images de catégories (`pro-cover-*.jpg`), galerie (`gal-*.jpg`) et vignettes du menu (`menu/*.jpg`).
- * Seule exception : `cover-grillades.jpg` (menu enfants), photo d'illustration Pexels.
  * Texte alternatif : [français, arabe, anglais].
  */
 const img = (file: string, [fr, ar, en]: [string, string, string], focus?: string): SiteImage => ({
@@ -26,7 +25,7 @@ export const IMAGES = {
   coverArabi: img('pro-cover-arabi.jpg', ['Chawarma arabi de Soryana', 'شاورما عربي من سوريانا', 'Soryana arabi shawarma']),
   coverPlats: img('pro-cover-plats.jpg', ['Assiette de kabab, riz et frites', 'طبق كباب مع الأرز والبطاطا', 'Kebab plate with rice and fries']),
   coverSpeciaux: img('pro-cover-speciaux.jpg', ['Grillade mixte Soryana d’un mètre', 'مشاوي سوريانا المشكّلة بطول متر', 'Soryana one-metre mixed grill']),
-  coverEnfants: img('cover-grillades.jpg', ['Brochettes de poulet servies avec des frites', 'أسياخ دجاج مع بطاطا مقلية', 'Chicken skewers served with fries']),
+  coverEnfants: img('menu/enfant-brochette.webp', ['Menu enfants : brochette de poulet, frites, salades et sauces', 'وجبة أطفال: سيخ دجاج، بطاطا، سلطات وصلصات', 'Kids menu: chicken skewer, fries, salads and sauces']),
   coverKonafa: img('pro-cover-konafa.jpg', ['Konafa à la pistache de Soryana', 'كنافة بالفستق من سوريانا', 'Soryana pistachio kunafa']),
   coverPatisseries: img('pro-cover-patisseries.jpg', ['Pâtisseries à la pistache de Soryana', 'حلويات بالفستق من سوريانا', 'Soryana pistachio sweets']),
   coverBoissons: img('pro-cover-boissons.jpg', ['Café turc servi chez Soryana', 'قهوة عربية في سوريانا', 'Turkish coffee at Soryana']),

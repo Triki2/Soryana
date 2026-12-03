@@ -209,6 +209,23 @@
   color: var(--ink-soft);
 }
 
+.item__more {
+  margin-inline-start: 0.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--red-600);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: var(--ink);
+  }
+}
+
 .item__sizes {
   display: flex;
   flex-wrap: wrap;

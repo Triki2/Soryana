@@ -6,7 +6,7 @@ import { I18n } from '../../i18n/i18n.service';
 import { IconComponent } from '../../shared/icon/icon.component';
 
 /** Durée d'affichage de chaque photo du diaporama (ms). */
-const SLIDE_MS = 5500;
+const SLIDE_MS = 1500;
 
 @Component({
   selector: 'app-hero',
